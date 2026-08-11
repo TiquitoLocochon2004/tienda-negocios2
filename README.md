@@ -7,7 +7,7 @@
 
 ### 🎯 1. Objetivo del Trabajo
 
-Migrar el diseño de dominio y MVC de la Entrega 1 hacia Laravel, comprendiendo la estructura del framework, utilizando Eloquent ORM para persistencia real en base de datos y aplicando validación de datos con Form Requests.
+Migrar el diseño de dominio y MVC de la Entrega 1 hacia Laravel, comprendiendo la estructura del framework, utilizando Eloquent ORM para persistencia real en base de datos y aplicando validación de datos con Form Requests (con la regla personalizada de que no se puede colocar la palabra "prueba" en el nombre del producto).
 
 ---
 
