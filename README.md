@@ -1,58 +1,81 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Tienda de Negocios - Entrega 2
+## Migración a Laravel, Eloquent ORM y Arquitectura MVC con Framework
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+¡Proyecto correspondiente a la segunda entrega ahora con Framework (Laravel) para el PHP!
 
-## About Laravel
+---
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+### 🎯 1. Objetivo del Trabajo
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+Migrar el diseño de dominio y MVC de la Entrega 1 hacia Laravel, comprendiendo la estructura del framework, utilizando Eloquent ORM para persistencia real en base de datos y aplicando validación de datos con Form Requests.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+---
 
-## Learning Laravel
+### ⚖️ 2. Comparativa Conceptual (PHP Puro vs. Laravel/Lumen)
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+Para comprender el salto tecnológico entre la Entrega 1 y la Entrega 2, analizamos las diferencias clave entre desarrollar con PHP puro y utilizar herramientas del ecosistema Laravel/Lumen:
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+* **Arquitectura y Enrutamiento:** En PHP puro, el enrutamiento requiere la gestión manual de archivos y parámetros mediante URLs amigables o reescritura de Apache (`.htaccess`). En Laravel/Lumen, se dispone de un sistema de rutas centralizado (`routes/web.php` o `api.php`) que gestiona verbos HTTP, parámetros con restricciones y nombres de ruta de forma limpia.
+* **Manejo de Base de Datos:** En PHP puro se interactúa mediante consultas SQL manuales con extensiones como PDO, requiriendo código repetitivo (sentencias preparadas, mapeo manual de arreglos). En Laravel se utiliza **Eloquent ORM**, permitiendo trabajar con las tablas como si fueran objetos de PHP y automatizando las relaciones (como `belongsTo` o `hasMany`).
+* **Seguridad y Validaciones:** En PHP puro las validaciones y saneamiento de datos deben programarse de manera artesanal condicional por condicional. Laravel ofrece **Form Requests**, clases independientes que interceptan, limpian y validan automáticamente la entrada de datos antes de que siquiera toquen el controlador, además de proteger de forma nativa contra ataques CSRF e inyecciones.
+* **Lumen vs. Laravel:** *Lumen* es un micro-framework ultraligero derivado de Laravel, ideal exclusivamente para construir APIs de alto rendimiento sin motor de vistas ni componentes pesados. *Laravel*, en cambio, es un framework *full-stack* robusto que incluye de forma nativa el motor de plantillas Blade, autenticación, colas y gestión de sesiones, siendo perfecto para aplicaciones web con interfaces completas como esta tienda.
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+---
 
-## Agentic Development
+### ⚙️ 3. Flujo de Información en Laravel (Ciclo de una Petición HTTP)
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+Siguiendo los requerimientos del proyecto, el ciclo de vida y flujo de información por el cual transcurre una petición del usuario (por ejemplo, al listar o crear un producto) es el siguiente:
 
-```bash
-composer require laravel/boost --dev
+1. **Ruta (`routes/web.php`):** La petición HTTP del usuario (GET, POST, PUT, DELETE) ingresa al sistema y es interceptada por el archivo de rutas, el cual identifica la URL solicitada y determina a qué controlador y método específico debe derivarla.
+2. **Form Request (Validación previa - Opcional en POST/PUT):** Si se trata de un envío de datos, Laravel intercepta la petición a través de una clase `FormRequest` (como `StoreProductoRequest`), donde se aplican de forma automática las reglas de validación estándar y personalizadas antes de continuar.
+3. **Controlador (`app/Http/Controllers/ProductoController.php`):** Recibe la solicitud validada. Gestiona la lógica de negocio y se comunica directamente con las entidades del modelo.
+4. **Modelo y Base de Datos (Eloquent ORM):** El controlador invoca a los modelos Eloquent (por ejemplo, `Producto::with('categoria')->get()` o `Producto::create(...)`). Eloquent traduce estas instrucciones a consultas SQL optimizadas sobre la base de datos y retorna los datos estructurados en forma de objetos.
+5. **Vista (`resources/views/...`):** El controlador toma los datos devueltos por el modelo y los retorna hacia una vista renderizada mediante el motor de plantillas **Blade** (`return view(..., compact(...))`), generando finalmente la respuesta HTML visual que se devuelve al navegador del usuario.
 
-php artisan boost:install
-```
+---
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+### 🚀 4. Instrucciones de Instalación para Ejecutar el Trabajo
 
-## Contributing
+Para ejecutar este proyecto de manera local en tu computadora, sigue estos sencillos pasos:
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+1. **Requisitos previos:**
+   Asegúrate de tener instalado PHP, Composer y un servidor de base de datos activo (como MySQL en XAMPP).
 
-## Code of Conduct
+2. **Instalar dependencias del framework:**
+   Abre una terminal en la carpeta raíz del proyecto y ejecuta el siguiente comando para descargar las librerías necesarias mediante Composer:
+   ```Bash
+   composer install
+   ```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+3. **Configurar el entorno:**
 
-## Security Vulnerabilities
+   Duplica el archivo de ejemplo .env.example y renómbralo simplemente como .env.
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+   Abre ese archivo .env y configura los datos de acceso a tu base de datos (nombre de la base de datos, usuario y contraseña).
 
-## License
+4. **Generar la clave y poblar la base de datos:**
+   Genera la llave de seguridad del proyecto y ejecuta las migraciones junto con los seeders ejecutando en la terminal:
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+   ```Bash
+   php artisan key:generate
+   php artisan migrate --seed
+   ```
+
+5. Iniciar el servidor local:
+   Arranca el servidor de desarrollo de Laravel con el comando:
+
+   ```Bash
+   php artisan serve
+   ```
+
+   Copia la dirección web que aparece en tu terminal 
+   (por ejemplo, http://127.0.0.1:8000/productos), pégala en tu navegador web y ¡listo!
+
+---
+
+### 🛸 5. Autor del Trabajo
+
+- **Nombre y Apellido**: Agustina Martinez Godoy
+- **Email**: martinezgodoyagustin@gmail.com 
+
+> ¡Disfrute del código!
