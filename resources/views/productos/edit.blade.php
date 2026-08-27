@@ -48,11 +48,16 @@
                             <input type="number" step="0.01" class="form-control" id="precio" name="precio" value="{{ old('precio', $producto->precio) }}" required>
                         </div>
 
+                        <div class="mb-3">
+                            <label for="stock" class="form-label fw-semibold">Stock:</label>
+                            <input type="number" class="form-control" id="stock" name="stock" value="{{ old('stock', $producto->stock) }}" min="0" required>
+                        </div>
+
                         <div class="mb-4">
                             <label for="categoria_id" class="form-label fw-semibold">Categoría:</label>
                             <select class="form-select" id="categoria_id" name="categoria_id" required>
                                 @foreach($categorias as $categoria)
-                                    <option value="{{ $categoria->id }}" {{ $producto->categoria_id == $categoria->id ? 'selected' : '' }}>
+                                    <option value="{{ $categoria->id }}" {{ old('categoria_id', $producto->categoria_id) == $categoria->id ? 'selected' : '' }}>
                                         {{ $categoria->nombre }}
                                     </option>
                                 @endforeach

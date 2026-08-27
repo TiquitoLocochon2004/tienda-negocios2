@@ -14,6 +14,7 @@ class Producto extends Model
     protected $fillable = [
         'nombre', 
         'precio', 
+        'stock',
         'categoria_id'
     ];
 

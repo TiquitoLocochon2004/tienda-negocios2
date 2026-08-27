@@ -6,7 +6,7 @@
     <title>Panel de Productos</title>
     <!-- Bootstrap 5 CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <!-- Bootstrap Icons (opcional para darle más estilo) -->
+    <!-- Bootstrap Icons -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
 </head>
 <body class="bg-light">
@@ -18,9 +18,14 @@
                 <h1 class="h3 fw-bold text-dark">Gestión de Productos</h1>
                 <p class="text-muted m-0">Administra el inventario de tu tienda de forma rápida y segura.</p>
             </div>
-            <a href="{{ route('productos.create') }}" class="btn btn-primary shadow-sm">
-                <i class="bi bi-plus-lg me-1"></i> Nuevo Producto
-            </a>
+            <div>
+                <a href="{{ route('categorias.index') }}" class="btn btn-outline-secondary shadow-sm me-2">
+                    <i class="bi bi-tags me-1"></i> Ir a Categorías
+                </a>
+                <a href="{{ route('productos.create') }}" class="btn btn-primary shadow-sm">
+                    <i class="bi bi-plus-lg me-1"></i> Nuevo Producto
+                </a>
+            </div>
         </div>
 
         <!-- Alerta de Éxito -->
@@ -41,6 +46,7 @@
                                 <th class="ps-4">#ID</th>
                                 <th>Nombre</th>
                                 <th>Precio</th>
+                                <th>Stock</th>
                                 <th>Categoría</th>
                                 <th class="text-end pe-4">Acciones</th>
                             </tr>
@@ -51,6 +57,12 @@
                                     <td class="ps-4 fw-semibold text-secondary">#{{ $producto->id }}</td>
                                     <td class="fw-bold text-dark">{{ $producto->nombre }}</td>
                                     <td class="text-success fw-semibold">${{ number_format($producto->precio, 2) }}</td>
+                                    <td>
+                                        <!-- Tonalidad azul-grisácea sobria en lugar del azul chillón -->
+                                        <span class="badge bg-secondary-subtle text-secondary border px-2 py-1">
+                                            {{ $producto->stock }} unidades
+                                        </span>
+                                    </td>
                                     <td>
                                         <span class="badge bg-secondary-subtle text-secondary border px-2 py-1">
                                             {{ $producto->categoria->nombre ?? 'Sin categoría' }}
@@ -74,7 +86,7 @@
                                 </tr>
                             @empty
                                 <tr>
-                                    <td colspan="5" class="text-center py-5 text-muted">
+                                    <td colspan="6" class="text-center py-5 text-muted">
                                         <i class="bi bi-inbox fs-1 d-block mb-2"></i>
                                         No hay productos registrados todavía.
                                     </td>
